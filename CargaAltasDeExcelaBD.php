@@ -601,12 +601,13 @@ if ($debe_procesar) {
             if ($accion_solicitada === "confirmar_guardar") {
                 if ($puede_guardar) {
                     try {
-                        $conn->beginTransaction();
-
-                        // PASO 1: TRUNCATE a la tabla altas
+                        // PASO 1: Vaciar ÚNICAMENTE la tabla temporal de lote 'altas' (NUNCA 'beneficiario')
+                        // Se ejecuta antes de beginTransaction() porque TRUNCATE en MySQL realiza commit implícito.
                         $conn->exec("TRUNCATE TABLE altas");
 
-                        // PASO 2: Cargar los datos importados a la tabla altas
+                        $conn->beginTransaction();
+
+                        // PASO 2: Cargar los datos importados a la tabla temporal altas
                         $sql_ins = "INSERT INTO altas (
                             Apellido, Nombre, DomicilioCalle, DomicilioNumero, DomicilioPiso, DomicilioDepartamento,
                             Localidad, Provincia, Sexo, CodigoPostal, TelefonoCaracteristica, TelefonoNumero,
@@ -644,7 +645,7 @@ if ($debe_procesar) {
 
                         $conn->commit();
                         $estado_proceso = 'guardado_exito';
-                        $mensaje_proceso = '¡Datos guardados con éxito en la base de datos! Se ejecutó TRUNCATE sobre la tabla <code>altas</code> y se insertaron ' . count($registros) . ' registros validados.';
+                        $mensaje_proceso = '¡Lote temporal guardado con éxito! Se renovó la tabla temporal <code>altas</code> con ' . count($registros) . ' registros validados (el padrón <code>beneficiario</code> permanece intacto).';
                     } catch (Exception $e) {
                         if ($conn->inTransaction()) {
                             $conn->rollBack();
@@ -1664,7 +1665,8 @@ if ($debe_procesar) {
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
                 </svg>
                 <div style="font-size: 0.88rem; line-height: 1.45;">
-                    ¿Confirma que desea <strong>vaciar la tabla altas (TRUNCATE)</strong> y cargar los <strong><?php echo count($registros); ?> registros validados</strong>?
+                    ¿Confirma que desea <strong>renovar la tabla temporal <code>altas</code></strong> con los <strong><?php echo count($registros); ?> registros validados</strong>?
+                    <br><span style="font-size: 0.82rem; color: #047857; font-weight: 600;">✓ El padrón maestro <code>beneficiario</code> NO se vacía ni se modifica en este paso.</span>
                 </div>
             </div>
 
@@ -1672,19 +1674,19 @@ if ($debe_procesar) {
                 <div class="modal-detail-row">
                     <span class="modal-detail-label">Registros a Ingresar:</span>
                     <span class="modal-detail-value" style="color: #059669;">
-                        <?php echo count($registros); ?> beneficiarios validados
+                        <?php echo count($registros); ?> nuevas altas validadas
                     </span>
                 </div>
                 <div class="modal-detail-row">
-                    <span class="modal-detail-label">Tabla de Destino:</span>
+                    <span class="modal-detail-label">Tabla Temporal de Lote:</span>
                     <span class="modal-detail-value">
-                        <code>altas</code> (Base de Datos Cabal)
+                        <code>altas</code> (Staging temporal — NO toca <code>beneficiario</code>)
                     </span>
                 </div>
                 <div class="modal-detail-row">
                     <span class="modal-detail-label">Acción Operativa:</span>
-                    <span class="modal-detail-value" style="color: #b91c1c;">
-                        TRUNCATE (Vaciado atómico previo)
+                    <span class="modal-detail-value" style="color: #b45309;">
+                        Limpieza de lote previo en <code>altas</code> + carga nueva
                     </span>
                 </div>
                 <div class="modal-detail-row">
@@ -1709,7 +1711,7 @@ if ($debe_procesar) {
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <polyline points="20 6 9 17 4 12"></polyline>
                 </svg>
-                Sí, Vaciar y Guardar en BD
+                Sí, Cargar Lote en Tabla Temporal <code>altas</code>
             </button>
         </div>
     </div>

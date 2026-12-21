@@ -14,13 +14,26 @@
         return $cantidad;
     }
     function TruncateTable ($BD){
-       // require_once('UsarGestion.php');
+       // Blindaje obligatorio: NUNCA se permite TRUNCATE sobre 'beneficiario' ni tablas maestras/históricas.
+       // Solo se habilita sobre tablas temporales de staging de lotes.
+       $tablas_temporales_permitidas = array(
+           'altas',
+           'acreditar',
+           'acreditar2',
+           'acreditarmanual',
+           'cargatarjeta'
+       );
+       $tabla_norm = strtolower(trim((string)$BD));
+       if (!in_array($tabla_norm, $tablas_temporales_permitidas, true)) {
+           throw new RuntimeException("Operación bloqueada por seguridad: TRUNCATE prohibido sobre la tabla '" . $BD . "'.");
+       }
+
        $usuario='pucho';
-    $pass='78900';
-        $conn = new PDO('mysql:host=localhost;dbname=cabal',$usuario,$pass);
-        $sql="TRUNCATE TABLE ".$BD;
-        $statement = $conn->prepare($sql);
-        $statement->execute();
+       $pass='78900';
+       $conn = new PDO('mysql:host=localhost;dbname=cabal',$usuario,$pass);
+       $sql="TRUNCATE TABLE `" . $tabla_norm . "`";
+       $statement = $conn->prepare($sql);
+       $statement->execute();
     }
     function EstaDNI ($DNI){
         $usuario='pucho';

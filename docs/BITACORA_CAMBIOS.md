@@ -7,6 +7,7 @@
 ---
 
 ## Índice Cronológico
+- [Jornada: 1 de Diciembre de 2026 (Auditoría y Blindaje Anti-TRUNCATE sobre Tabla Beneficiario)](#jornada-1-de-diciembre-de-2026)
 - [Jornada: 20 de Noviembre de 2026 (Identidad Visual Nexo FRS, Logotipos en Extremos, Barra Centrada y Blanqueo Administrativo de Claves)](#jornada-20-de-noviembre-de-2026)
 - [Jornada: 19 de Noviembre de 2026 (Módulos de Informe Alta e Informe Acreditación con Exportación a EML para Thunderbird)](#jornada-19-de-noviembre-de-2026)
 - [Jornada: 16 de Noviembre de 2026 (Instalación de Skill de Auditoría de Seguridad Cloudflare security-audit-skill)](#jornada-16-de-noviembre-de-2026)
@@ -14,6 +15,27 @@
 - [Jornada: 23 de Octubre de 2026 (Modernización Integral de Estilos y Colores en Todas las Páginas)](#jornada-23-de-octubre-de-2026)
 - [Jornada: 21 de Octubre de 2026 (Sprint Mejoras de Altas y Subida Centralizada)](#jornada-21-de-octubre-de-2026)
 - [Jornada: 20 de Octubre de 2026 (Auditoría Integral, Documentación Base y Nuevo Tablero)](#jornada-20-de-octubre-de-2026)
+
+---
+
+## Jornada: 1 de Diciembre de 2026
+
+### 1. Objetivos de la Sesión
+1. **Verificación Exhaustiva de Sentencias `TRUNCATE` y `DELETE` sobre `beneficiario`:**
+   - Se auditó la totalidad del código PHP y SQL del repositorio confirmando que **ningún módulo ejecuta `TRUNCATE TABLE beneficiario`** ni borrados masivos sobre el padrón histórico.
+   - Se confirmó que el `TRUNCATE` visible durante el Paso 1 de Beneficiarios (`CargaAltasDeExcelaBD.php`) opera exclusivamente sobre la tabla temporal de lote `altas`, mientras que la incorporación definitiva al padrón (`ProcesaNovedadesAltas.php`) realiza únicamente `INSERT INTO beneficiario` con control anti-duplicados.
+2. **Blindaje Preventivo de Seguridad y Claridad Operativa:**
+   - **`BD/BD.php` (`TruncateTable()`):** Se implementó una lista blanca estricta de tablas temporales permitidas (`altas`, `acreditar`, `acreditar2`, `acreditarmanual`, `cargatarjeta`). Cualquier intento de invocar `TRUNCATE` sobre `beneficiario` u otra tabla maestra/histórica arroja una excepción inmediata bloqueando la operación.
+   - **`CargaAltasDeExcelaBD.php`:**
+     - Se reubicó `TRUNCATE TABLE altas` antes de `beginTransaction()` para evitar el commit implícito de DDL en MySQL/PDO.
+     - Se actualizaron los textos del modal de confirmación y del banner de éxito para dejar explícito al operador que **únicamente se renueva la tabla temporal `altas` y el padrón maestro `beneficiario` permanece intacto**.
+
+### 2. Archivos Modificados
+- `BD/BD.php`: Blindaje con lista blanca estricta en `TruncateTable()`.
+- `CargaAltasDeExcelaBD.php`: Ajuste de orden de transacción y aclaración explícita en modal de confirmación y mensaje de resultado.
+
+### 3. Pruebas y Verificación
+- Verificación sintáctica ejecutada con `php -l` sobre `BD/BD.php` y `CargaAltasDeExcelaBD.php`: 0 errores.
 
 ---
 
