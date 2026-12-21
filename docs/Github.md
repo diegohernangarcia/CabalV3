@@ -332,6 +332,26 @@ Cada operación realizada en el repositorio debe documentar de forma explícita 
 
 ---
 
+### Acción 20: Commit "Version Final" y Push a GitHub
+- **Fecha y Hora:** 2026-12-21 08:17:00 -0300
+- **Comando Ejecutado:** `git add BD/BD.php CargaAltasDeExcelaBD.php docs/BITACORA_CAMBIOS.md && git commit -m "Version Final" && git push origin main`
+- **Hash de Commit:** `d52ba3e` (`e189f7f..d52ba3e` hacia `origin/main`)
+- **Estado:** ✅ **EXITOSA**
+- **Salida Observada:**
+  ```text
+  [main d52ba3e] Version Final
+   3 files changed, 55 insertions(+), 18 deletions(-)
+  To github.com:diegohernangarcia/CabalV3.git
+     e189f7f..d52ba3e  main -> main
+  ```
+- **Detalle de la Operación:**
+  - `BD/BD.php`: Blindaje con lista blanca estricta en `TruncateTable()` impidiendo cualquier intento de `TRUNCATE` sobre la tabla maestra `beneficiario` u otras tablas históricas.
+  - `CargaAltasDeExcelaBD.php`: Reubicación de `TRUNCATE TABLE altas` antes de `beginTransaction()` y textos claros en el modal de confirmación y mensaje de éxito dejando constancia de que `beneficiario` permanece intacta.
+  - `docs/BITACORA_CAMBIOS.md`: Registro de la auditoría y blindaje anti-TRUNCATE del 1 de Diciembre de 2026.
+  - **Exclusión preventiva de datos operativos/PII:** Se excluyeron deliberadamente `archivos/Altas.xlsx`, `Novcar/novcar.782`, `archivos/RespuestaAltas_meta.json` y `archivos/RespuestaCargas_meta.json` conforme a la política de privacidad de datos bancarios y personales.
+
+---
+
 ## 3. Protocolos Operativos y Estándar Obligatorio de Registro
 
 Para cumplir con la directiva permanente fijada en `GEMINI.md`:
