@@ -117,16 +117,6 @@ try {
                 Guía Operativa
             </a>
 
-            <a href="docs/ARQUITECTURA.md" target="_blank" class="btn-nav-action" id="btn-docs">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                </svg>
-                Docs
-            </a>
-
             <?php if ($usuarioActual): ?>
             <?php if ($usuarioActual['rol_codigo'] === 'ADMIN'): ?>
             <a href="admin_usuarios.php" class="btn-nav-action primary" id="btn-admin-usuarios" title="Administración de Usuarios y Seguridad">
@@ -321,28 +311,34 @@ try {
                     </div>
                 </div>
                 <div class="step-links">
-                    <a href="CargaAltasDeExcelaBD.php" class="step-item-btn" title="Importar Excel Con Altas y Generar ALTASUCBPRE">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">1</span>
-                            <span class="step-item-name">Importar Excel con Altas</span>
+                    <a href="CargaAltasDeExcelaBD.php" class="step-item-btn has-long-tag" title="Importar Excel Con Altas y Generar ALTASUCBPRE">
+                        <div class="step-item-main">
+                            <div class="step-item-content">
+                                <span class="step-item-idx">1</span>
+                                <span class="step-item-name">Importar Excel con Altas</span>
+                            </div>
+                            <span class="step-item-tag step-tag-blue step-tag-filename">TARJETAS SOLICITUD PLASTICOS..:</span>
                         </div>
-                        <span class="step-item-tag step-tag-blue">128B</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
-                    <a href="ValidarAltas.php" class="step-item-btn" title="Verificar y Validar ALTASUCBPRE">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">2</span>
-                            <span class="step-item-name">Verificar y Validar ALTAS</span>
+                    <a href="ValidarAltas.php" class="step-item-btn has-long-tag" title="Verificar y Validar ALTASUCBPRE">
+                        <div class="step-item-main">
+                            <div class="step-item-content">
+                                <span class="step-item-idx">2</span>
+                                <span class="step-item-name">Verificar y Validar ALTAS</span>
+                            </div>
+                            <span class="step-item-tag step-tag-blue step-tag-filename">ALTAUSUCBPRE.782</span>
                         </div>
-                        <span class="step-item-tag step-tag-blue">Validar</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
-                    <a href="ProcesaNovedadesAltas.php" class="step-item-btn" title="Validar respuesta de Altas">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">3</span>
-                            <span class="step-item-name">Validar Respuesta de Altas</span>
+                    <a href="ProcesaNovedadesAltas.php" class="step-item-btn has-long-tag" title="Validar respuesta de Altas">
+                        <div class="step-item-main">
+                            <div class="step-item-content">
+                                <span class="step-item-idx">3</span>
+                                <span class="step-item-name">Validar Respuesta de Altas</span>
+                            </div>
+                            <span class="step-item-tag step-tag-blue step-tag-filename">782_out_altas_tpc_</span>
                         </div>
-                        <span class="step-item-tag step-tag-blue">Respuesta</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
                     <a href="InformeAlta.php" class="step-item-btn" title="Informe Alta y Correo SeNAF">
@@ -382,25 +378,19 @@ try {
                     </div>
                 </div>
                 <div class="step-links">
-                    <a href="SubirArchivo.html" class="step-item-btn" title="Subir Acreditaciones.xlsx provisto por Suministros">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">1</span>
-                            <span class="step-item-name">Subir Acreditaciones.xlsx</span>
+                    <a href="ImportarAcreditacionesValidado.php" class="step-item-btn has-long-tag" title="Importar y subir Acreditaciones Validado">
+                        <div class="step-item-main">
+                            <div class="step-item-content">
+                                <span class="step-item-idx">1</span>
+                                <span class="step-item-name">Importar Planilla Validada</span>
+                            </div>
+                            <span class="step-item-tag step-tag-green step-tag-filename">_PLANILLA 2026 TARJETAS F.R.S.xlsx</span>
                         </div>
-                        <span class="step-item-tag step-tag-green">Upload</span>
-                        <span class="step-item-arrow">&rarr;</span>
-                    </a>
-                    <a href="ImportarAcreditacionesValidado.php" class="step-item-btn" title="Importar y subir Acreditaciones Validado">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">2</span>
-                            <span class="step-item-name">Importar Planilla Validada</span>
-                        </div>
-                        <span class="step-item-tag step-tag-green">Validado</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
                     <a href="GenerarCargaCredito2026.php" class="step-item-btn" title="Generar Lote Bancario NOVCAR.782">
                         <div class="step-item-content">
-                            <span class="step-item-idx">3</span>
+                            <span class="step-item-idx">2</span>
                             <span class="step-item-name">Generar NOVCAR.782</span>
                         </div>
                         <span class="step-item-tag step-tag-green">Lote</span>
@@ -408,31 +398,25 @@ try {
                     </a>
                     <a href="VerificarNovcar.php" class="step-item-btn" title="Verificar Lote NOVCAR antes del envío">
                         <div class="step-item-content">
-                            <span class="step-item-idx">4</span>
+                            <span class="step-item-idx">3</span>
                             <span class="step-item-name">Verificar Lote NOVCAR</span>
                         </div>
                         <span class="step-item-tag step-tag-green">Auditoría</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
-                    <a href="SubirArchivo.html" class="step-item-btn" title="Subir Respuesta de Cargas de Cabal">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">5</span>
-                            <span class="step-item-name">Subir Respuesta Cargas</span>
+                    <a href="ProcesarCarga.php" class="step-item-btn has-long-tag" title="Verificar Respuesta Carga (RespuestaCargas.txt)">
+                        <div class="step-item-main">
+                            <div class="step-item-content">
+                                <span class="step-item-idx">4</span>
+                                <span class="step-item-name">Verificar Respuesta Carga</span>
+                            </div>
+                            <span class="step-item-tag step-tag-green step-tag-filename">782_RCAR_</span>
                         </div>
-                        <span class="step-item-tag step-tag-green">RCAR</span>
-                        <span class="step-item-arrow">&rarr;</span>
-                    </a>
-                    <a href="ProcesarCarga.php" class="step-item-btn" title="Verificar Respuesta Carga (RespuestaCargas.txt)">
-                        <div class="step-item-content">
-                            <span class="step-item-idx">6</span>
-                            <span class="step-item-name">Verificar Respuesta Carga</span>
-                        </div>
-                        <span class="step-item-tag step-tag-green">80B</span>
                         <span class="step-item-arrow">&rarr;</span>
                     </a>
                     <a href="InformeAcreditacion.php" class="step-item-btn" title="Informe Acreditación y Generación de Correo EML">
                         <div class="step-item-content">
-                            <span class="step-item-idx">7</span>
+                            <span class="step-item-idx">5</span>
                             <span class="step-item-name">Informe Acreditación</span>
                         </div>
                         <span class="step-item-tag step-tag-green">EML</span>
@@ -441,8 +425,8 @@ try {
                 </div>
             </div>
 
-            <!-- TARJETA 3: RESPUESTAS Y DÉBITOS -->
-            <div class="step-card step-3">
+            <!-- TARJETA 3: RESPUESTAS Y DÉBITOS (Ocultada del circuito principal y trasladada a Módulos Operativos Principales) -->
+            <div class="step-card step-3" style="display: none;">
                 <div class="step-card-header">
                     <div class="step-num-badge">3</div>
                     <div>
@@ -478,8 +462,8 @@ try {
                 </div>
             </div>
 
-            <!-- TARJETA 4: CIERRE Y MOVIMIENTOS -->
-            <div class="step-card step-4">
+            <!-- TARJETA 4: CIERRE Y MOVIMIENTOS (Ocultada del circuito principal y trasladada a Módulos Operativos Principales) -->
+            <div class="step-card step-4" style="display: none;">
                 <div class="step-card-header">
                     <div class="step-num-badge">4</div>
                     <div>
@@ -517,7 +501,7 @@ try {
         </div>
     </section>
 
-    <!-- BARRA DE CONTROL DE LOS 4 MÓDULOS OPERATIVOS -->
+    <!-- BARRA DE CONTROL DE LOS MÓDULOS OPERATIVOS -->
     <div class="triad-control-bar" id="triad-control-bar">
         <div class="triad-control-info">
             <h3 class="triad-heading">
@@ -529,13 +513,13 @@ try {
                 </svg>
                 Módulos Operativos Principales
             </h3>
-            <p class="triad-subheading">Padrón de titulares, acreditación de saldos, débitos y herramientas del sistema</p>
+            <p class="triad-subheading">Padrón de titulares, acreditación de saldos, respuestas y débitos, cierre de movimientos y herramientas</p>
         </div>
-        <button type="button" class="btn-triad-toggle" id="btn-toggle-modulos" aria-expanded="false" title="Desplegar o cerrar las opciones de los 4 módulos">
+        <button type="button" class="btn-triad-toggle" id="btn-toggle-modulos" aria-expanded="false" title="Desplegar o cerrar las opciones de los módulos">
             <svg class="triad-toggle-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
-            <span id="btn-toggle-modulos-text">Desplegar los 4 Módulos</span>
+            <span id="btn-toggle-modulos-text">Desplegar Módulos</span>
         </button>
     </div>
 
@@ -751,19 +735,6 @@ try {
                 <span class="module-tag" style="background: var(--emerald-50); color: var(--emerald-700);">Crédito</span>
             </div>
             <div class="module-box-body" style="display: none;">
-                <a href="SubirArchivo.html" class="action-row">
-                    <div class="action-left">
-                        <span class="action-icon" style="color: var(--emerald-600);">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                        </span>
-                        <div class="action-texts">
-                            <h5>Cargar Archivo de Acreditaciones</h5>
-                            <p>Sube Acreditaciones.xlsx provisto por Suministros</p>
-                        </div>
-                    </div>
-                    <span class="action-arrow">&rarr;</span>
-                </a>
-
                 <a href="ImportarAcreditacionesValidado.php" class="action-row featured">
                     <div class="action-left">
                         <span class="action-icon" style="color: var(--emerald-600);">
@@ -803,19 +774,6 @@ try {
                     <span class="action-arrow">&rarr;</span>
                 </a>
 
-                <a href="SubirArchivo.html" class="action-row">
-                    <div class="action-left">
-                        <span class="action-icon" style="color: var(--emerald-600);">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                        </span>
-                        <div class="action-texts">
-                            <h5>Subir Respuesta de Cargas</h5>
-                            <p>Carga el archivo 782_RCAR devuelto por el banco</p>
-                        </div>
-                    </div>
-                    <span class="action-arrow">&rarr;</span>
-                </a>
-
                 <a href="ProcesarCarga.php" class="action-row">
                     <div class="action-left">
                         <span class="action-icon" style="color: var(--emerald-600);">
@@ -844,7 +802,7 @@ try {
             </div>
         </article>
 
-        <!-- MÓDULO 3: DESCARGAS DE SALDO (DÉBITO) -->
+        <!-- MÓDULO 3: RESPUESTAS Y DÉBITOS -->
         <article class="module-box module-triad-item collapsed" id="mod-descargas">
             <div class="module-box-header">
                 <div class="module-title-group">
@@ -855,20 +813,46 @@ try {
                         </svg>
                     </div>
                     <div>
-                        <h4>Descarga de Saldos</h4>
-                        <p>Débito de fondos y generación de NOVTRAN</p>
+                        <h4>Respuestas y Débitos</h4>
+                        <p>Confirmaciones bancarias y descarga de remanentes</p>
                     </div>
                 </div>
                 <span class="module-tag" style="background: var(--amber-50); color: var(--amber-600);">Débito</span>
             </div>
             <div class="module-box-body" style="display: none;">
+                <a href="SubirArchivo.html" class="action-row">
+                    <div class="action-left">
+                        <span class="action-icon" style="color: var(--amber-600);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                        </span>
+                        <div class="action-texts">
+                            <h5>Subir Respuesta Cargas</h5>
+                            <p>Subir archivo Respuesta Cargas devuelto por Cabal</p>
+                        </div>
+                    </div>
+                    <span class="action-arrow">&rarr;</span>
+                </a>
+
+                <a href="ProcesarCarga.php" class="action-row">
+                    <div class="action-left">
+                        <span class="action-icon" style="color: var(--amber-600);">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>
+                        </span>
+                        <div class="action-texts">
+                            <h5>Procesar RespuestaCargas</h5>
+                            <p>Procesa y verifica RespuestaCargas.txt (RCAR)</p>
+                        </div>
+                    </div>
+                    <span class="action-arrow">&rarr;</span>
+                </a>
+
                 <a href="cereo_upload.php" class="action-row featured">
                     <div class="action-left">
                         <span class="action-icon" style="color: var(--amber-600);">
                             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                         </span>
                         <div class="action-texts">
-                            <h5>Generador Oficial NOVTRAN.782</h5>
+                            <h5>Generar NOVTRAN.782</h5>
                             <p>Procesa CSV de débitos/cargas con descarga directa</p>
                         </div>
                     </div>
@@ -903,8 +887,8 @@ try {
             </div>
         </article>
 
-        <!-- MÓDULO 4: MOVIMIENTOS & AUDITORÍA (Ocultado temporalmente por solicitud del usuario - Recuadro Rojo 3) -->
-        <article class="module-box" id="mod-movimientos" style="display: none;">
+        <!-- MÓDULO 4: CIERRE Y MOVIMIENTOS -->
+        <article class="module-box module-triad-item collapsed" id="mod-movimientos">
             <div class="module-box-header">
                 <div class="module-title-group">
                     <div class="module-icon-wrap" style="background: var(--purple-50); color: var(--purple-600);">
@@ -915,13 +899,13 @@ try {
                         </svg>
                     </div>
                     <div>
-                        <h4>Movimientos & Auditoría</h4>
-                        <p>Consumos mensuales y conciliación de cuentas</p>
+                        <h4>Cierre y Movimientos</h4>
+                        <p>Liquidación mensual de consumos al cierre de cada mes</p>
                     </div>
                 </div>
                 <span class="module-tag" style="background: var(--purple-50); color: var(--purple-600);">Auditoría</span>
             </div>
-            <div class="module-box-body">
+            <div class="module-box-body" style="display: none;">
                 <a href="ProcesarMovimientos.php" class="action-row">
                     <div class="action-left">
                         <span class="action-icon" style="color: var(--purple-600);">
@@ -1163,11 +1147,11 @@ try {
         var iconSvg = btnToggle.querySelector('.triad-toggle-icon');
         if (isExpanded) {
             btnToggle.classList.add('active');
-            if (btnText) btnText.textContent = 'Cerrar los 4 Módulos';
+            if (btnText) btnText.textContent = 'Cerrar Módulos';
             if (iconSvg) iconSvg.innerHTML = '<polyline points="18 15 12 9 6 15"></polyline>';
         } else {
             btnToggle.classList.remove('active');
-            if (btnText) btnText.textContent = 'Desplegar los 4 Módulos';
+            if (btnText) btnText.textContent = 'Desplegar Módulos';
             if (iconSvg) iconSvg.innerHTML = '<polyline points="6 9 12 15 18 9"></polyline>';
         }
     }
@@ -1177,12 +1161,12 @@ try {
         setTriadState(!isExpanded);
     });
 
-    // Permitir clic sobre la cabecera de cualquiera de los 4 módulos para alternar
+    // Permitir clic sobre la cabecera de cualquiera de los módulos para alternar
     triadModules.forEach(function(mod) {
         var header = mod.querySelector('.module-box-header');
         if (header) {
             header.style.cursor = 'pointer';
-            header.setAttribute('title', 'Clic para desplegar / cerrar los 4 módulos');
+            header.setAttribute('title', 'Clic para desplegar / cerrar los módulos');
             header.addEventListener('click', function(e) {
                 if (e.target.closest('a') || e.target.closest('button')) return;
                 setTriadState(!isExpanded);

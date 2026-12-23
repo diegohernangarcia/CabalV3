@@ -7,6 +7,8 @@
 ---
 
 ## Índice Cronológico
+- [Jornada: 23 de Diciembre de 2026 (Ajuste de Menú Principal — Retiro de "Subir Acreditaciones.xlsx")](#jornada-23-de-diciembre-de-2026)
+- [Jornada: 21 de Diciembre de 2026 (Paquete ZIP de Despliegue y Guía de Instalación para Otra PC)](#jornada-21-de-diciembre-de-2026)
 - [Jornada: 1 de Diciembre de 2026 (Auditoría y Blindaje Anti-TRUNCATE sobre Tabla Beneficiario)](#jornada-1-de-diciembre-de-2026)
 - [Jornada: 20 de Noviembre de 2026 (Identidad Visual Nexo FRS, Logotipos en Extremos, Barra Centrada y Blanqueo Administrativo de Claves)](#jornada-20-de-noviembre-de-2026)
 - [Jornada: 19 de Noviembre de 2026 (Módulos de Informe Alta e Informe Acreditación con Exportación a EML para Thunderbird)](#jornada-19-de-noviembre-de-2026)
@@ -15,6 +17,56 @@
 - [Jornada: 23 de Octubre de 2026 (Modernización Integral de Estilos y Colores en Todas las Páginas)](#jornada-23-de-octubre-de-2026)
 - [Jornada: 21 de Octubre de 2026 (Sprint Mejoras de Altas y Subida Centralizada)](#jornada-21-de-octubre-de-2026)
 - [Jornada: 20 de Octubre de 2026 (Auditoría Integral, Documentación Base y Nuevo Tablero)](#jornada-20-de-octubre-de-2026)
+
+---
+
+## Jornada: 23 de Diciembre de 2026
+
+### 1. Objetivos de la Sesión
+1. **Simplificación del Menú de Acreditación de Saldo (`index.php`):**
+   - Se retiraron las opciones `Subir Acreditaciones.xlsx` y `Subir Respuesta Cargas` de la tarjeta **2 — Acreditación de Saldo** en el Circuito Mensual y sus enlaces equivalentes en el bloque desplegable inferior (`#mod-acreditaciones`), quedando 5 pasos secuenciales (del 1 al 5) iniciando en `Importar Planilla Validada`.
+2. **Retiro del Botón "Docs" en la Barra de Navegación (`index.php` y `ayuda.html`):**
+   - Se eliminó el botón `Docs` (`#btn-docs`) de la barra superior de navegación manteniendo visible `Guía Operativa` (`#btn-ayuda`).
+3. **Actualización de Badges en Tarjeta 1 (Beneficiarios) y Tarjeta 2 (Acreditación de Saldo) (`index.php` y `css/dashboard.css`):**
+   - Tarjeta 1 — Paso 1 (`Importar Excel con Altas`): badge actualizado a `TARJETAS SOLICITUD PLASTICOS..:`.
+   - Tarjeta 1 — Paso 2 (`Verificar y Validar ALTAS`): badge actualizado a `ALTAUSUCBPRE.782`.
+   - Tarjeta 1 — Paso 3 (`Validar Respuesta de Altas`): badge actualizado a `782_out_altas_tpc_`.
+   - Tarjeta 2 — Paso 1 (`Importar Planilla Validada`): badge actualizado a `_PLANILLA 2026 TARJETAS F.R.S.xlsx`.
+   - Tarjeta 2 — Paso 4 (`Verificar Respuesta Carga`): badge actualizado a `782_RCAR_`.
+   - Se añadieron las reglas `.step-item-btn.has-long-tag`, `.step-item-main` y `.step-item-tag.step-tag-filename` en `css/dashboard.css` para mostrar los badges en línea alineados a la derecha (aprovechando el layout de 2 columnas), respetando mayúsculas/minúsculas y con salto responsivo a 2 líneas en pantallas menores a 960px.
+4. **Reorganización del Circuito Mensual y Módulos Operativos Principales (`index.php` y `css/dashboard.css`):**
+   - Se ocultaron del Circuito Mensual superior las tarjetas **3 — Respuestas y Débitos** y **4 — Cierre y Movimientos**, ajustando `.workflow-steps-grid` a 2 columnas simétricas (`1 — Beneficiarios` y `2 — Acreditación de Saldo`).
+   - Se integraron ambos módulos dentro de **Módulos Operativos Principales** (`#mod-descargas` renombrado a *Respuestas y Débitos* con todas sus opciones, y `#mod-movimientos` habilitado y renombrado a *Cierre y Movimientos* bajo el mismo control de despliegue colapsable).
+
+### 2. Archivos Modificados
+- `index.php`: Retiro de la opción `Subir Acreditaciones.xlsx`, renumeración secuencial en tarjeta 2, eliminación del botón `Docs` en la barra superior y actualización de badges en tarjeta 1.
+- `css/dashboard.css`: Soporte visual de dos líneas y texto literal para badges extensos en tarjetas de flujo.
+- `ayuda.html`: Eliminación del botón `Documentación` (`#btn-docs`) en la barra superior.
+
+### 3. Pruebas y Verificación
+- Verificación sintáctica ejecutada con `/opt/lampp/bin/php -l index.php`: 0 errores.
+
+---
+
+## Jornada: 21 de Diciembre de 2026
+
+### 1. Objetivos de la Sesión
+1. **Generación de Paquete Completo de Despliegue (`NexoFRS_CabalV3_Despliegue_2026-12-21.zip`):**
+   - Empaquetado íntegro de los 1.072 archivos del sistema (excluyendo `.git/` y `.agents/`).
+   - Inclusión en `base_de_datos/` de ambos scripts SQL:
+     - `cabal_completa_con_datos.sql`: Volcado actual de la base de datos `cabal` (11 tablas, 168 beneficiarios, 29 acreditaciones, 3 roles y 2 usuarios administradores).
+     - `cabal_estructura_limpia.sql`: Esquema limpio sin beneficiarios ni consumos, con 3 roles y 2 usuarios administradores.
+   - Inclusión de `LEEME_DESPLIEGUE.md` en la raíz del paquete.
+2. **Guía de Despliegue en Otra PC (`docs/GUIA_DESPLIEGUE_OTRA_PC.md`):**
+   - Documentación detallada de software requerido (XAMPP 5.6.40, navegador web, Thunderbird opcional) y pasos completos de instalación tanto para Windows como para Linux (Ubuntu/Debian), importación de base de datos, configuración de usuario MySQL, verificación post-despliegue y resolución de problemas frecuentes.
+
+### 2. Archivos Creados
+- `docs/GUIA_DESPLIEGUE_OTRA_PC.md` (NUEVO): Guía de despliegue e instalación en otra PC.
+- `NexoFRS_CabalV3_Despliegue_2026-12-21.zip` (NUEVO, 10.54 MB): Paquete listo para traslado y despliegue (excluido de GitHub por contener datos operativos/PII).
+
+### 3. Pruebas y Verificación
+- Integridad del archivo ZIP comprobada con `ZipFile.testzip()`: 0 archivos corruptos.
+- Prueba de importación del volcado `cabal_completa_con_datos.sql` sobre base de datos temporal en MariaDB: exitosa (168 beneficiarios, 2 usuarios, 3 roles).
 
 ---
 

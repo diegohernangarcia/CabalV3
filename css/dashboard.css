@@ -686,8 +686,8 @@ body {
 
 .workflow-steps-grid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
   position: relative;
   width: 100%;
   box-sizing: border-box;
@@ -800,6 +800,61 @@ body {
   background: var(--surface-card);
   transform: translateX(3px);
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.step-item-btn.has-long-tag {
+  height: 36px;
+  min-height: 36px;
+  padding: 0 8px;
+}
+
+.step-item-main {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.step-item-main .step-item-content {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.step-item-tag.step-tag-filename {
+  margin-left: auto;
+  text-transform: none;
+  font-size: 0.64rem;
+  line-height: 1.2;
+  padding: 2px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .step-item-btn.has-long-tag {
+    height: auto;
+    min-height: 48px;
+    padding: 6px 8px;
+  }
+  .step-item-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+  .step-item-main .step-item-content {
+    width: 100%;
+  }
+  .step-item-tag.step-tag-filename {
+    margin-left: 24px;
+    white-space: normal;
+    word-break: break-word;
+    text-align: left;
+    max-width: calc(100% - 24px);
+  }
 }
 
 .step-card.step-1 .step-item-btn:hover {
