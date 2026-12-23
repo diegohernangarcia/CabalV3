@@ -352,6 +352,27 @@ Cada operación realizada en el repositorio debe documentar de forma explícita 
 
 ---
 
+### Acción 21: Eliminados ítems innecesarios, oculto acordeón 3 y 4 y cambio de badges
+- **Fecha y Hora:** 2026-12-23 11:15:00 -0300
+- **Comando Ejecutado:** `git add index.php ayuda.html css/dashboard.css docs/BITACORA_CAMBIOS.md docs/GUIA_DESPLIEGUE_OTRA_PC.md && git commit -m "Eliminados items inncesarios, oculto acordeon 3 y 4 y cambio de badget" && git push origin main`
+- **Hash de Commit:** `e3f6869` (`cae43e4..e3f6869` hacia `origin/main`)
+- **Estado:** ✅ **EXITOSA**
+- **Salida Observada:**
+  ```text
+  [main e3f6869] Eliminados items inncesarios, oculto acordeon 3 y 4 y cambio de badget
+   5 files changed, 427 insertions(+), 113 deletions(-)
+   create mode 100644 docs/GUIA_DESPLIEGUE_OTRA_PC.md
+  To github.com:diegohernangarcia/CabalV3.git
+     cae43e4..e3f6869  main -> main
+  ```
+- **Detalle de la Operación:**
+  - `index.php` y `ayuda.html`: Retiro del botón `Docs` (`#btn-docs`) en la barra superior manteniendo `Guía Operativa`; retiro de `Subir Acreditaciones.xlsx` y `Subir Respuesta Cargas` en la tarjeta 2; ocultamiento de tarjetas 3 (*Respuestas y Débitos*) y 4 (*Cierre y Movimientos*) del Circuito Mensual y traslado a *Módulos Operativos Principales*; actualización de badges en tarjetas 1 y 2.
+  - `css/dashboard.css`: Ajuste de `.workflow-steps-grid` a 2 columnas simétricas y alineación de badges a la derecha en una sola línea (`.step-item-btn.has-long-tag`, `.step-item-main`, `.step-tag-filename`) con fallback responsivo a 2 líneas `<= 960px`.
+  - `docs/GUIA_DESPLIEGUE_OTRA_PC.md` y `docs/BITACORA_CAMBIOS.md`: Guía de despliegue para otra PC y registro cronológico de cambios.
+  - **Exclusión preventiva de datos operativos/PII:** Se excluyeron `NexoFRS_CabalV3_Despliegue_2026-12-21.zip`, `archivos/Altas.xlsx`, `Novcar/novcar.782` y archivos de metadatos locales.
+
+---
+
 ## 3. Protocolos Operativos y Estándar Obligatorio de Registro
 
 Para cumplir con la directiva permanente fijada en `GEMINI.md`:
